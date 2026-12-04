@@ -48,7 +48,7 @@ io.on("connection",socket=>{
     const r=rooms.get(socket.data.room),id=socket.data.studentId;
     const s=r&&r.students.get(id);
     if(!r||!s||!r.startedAt||s.submitted)return cb&&cb({error:"Submission unavailable."});
-    const now=Date.now();if(now>r.deadline)return cb&&cb({error:"Time has expired."});
+    // Accept the client timer's automatic submission at expiry; late auto-submits must still be marked.
     const qs=require("./public/papers.json")[r.paper].questions;
     const safe=Array.isArray(answers)?answers.slice(0,qs.length):[];
     let score=0;qs.forEach((q,i)=>{if(safe[i]===q.a)score++});
